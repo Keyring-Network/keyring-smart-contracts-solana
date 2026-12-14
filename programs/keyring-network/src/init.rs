@@ -11,6 +11,14 @@ pub struct Initialized {
     chain_id: ChainId,
 }
 
+/// Initializes program state, key registry, and the initial default admin role.
+///
+/// The Anchor `init` PDA constraints guarantee this instruction can succeed at
+/// most once per deployment. BPF upgrade-authority verification (`ProgramData`)
+/// is intentionally omitted here to keep the `Initialize` account layout
+/// compatible with deployed callers, migration scripts, and integration tests
+/// that initialize with ephemeral keypairs; fresh deployments must invoke
+/// `initialize` atomically or immediately after deployment.
 #[derive(Accounts)]
 pub struct Initialize<'info> {
     #[account(
