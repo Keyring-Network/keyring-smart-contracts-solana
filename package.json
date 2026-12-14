@@ -21,5 +21,11 @@
     "sha3": "^2.1.4",
     "ts-mocha": "^10.0.0",
     "typescript": "^4.3.5"
+  },
+  "resolutions": {
+    "mocha/js-yaml": "4.3.2",
+    "mocha/minimatch": "4.2.5",
+    "mocha/nanoid": "3.3.18",
+    "mocha/serialize-javascript": "7.1.3"
   }
 }
