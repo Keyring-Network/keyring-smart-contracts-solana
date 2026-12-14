@@ -30,4 +30,6 @@ pub enum KeyringError {
     ErrInvalidChainId,
     #[msg("Number of keys breached max active key limit")]
     ErrBreachedMaxActiveKeyLimit,
+    #[msg("An admin cannot revoke their own default admin role")]
+    ErrCannotRevokeOwnAdminRole,
 }
