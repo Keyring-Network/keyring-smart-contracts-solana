@@ -28,7 +28,7 @@ jobs:
         working-directory: squads-action
         env:
           NODE_OPTIONS: "--max-old-space-size=8192"  # Increase memory limit
-          NETWORK_URL: "https://solana-mainnet.g.alchemy.com/v2/${{ secrets.ALCHEMY_API_KEY }}"
+          NETWORK_URL: ${{ secrets.SOLANA_RPC_URL }}
           MULTISIG_PDA: ${{ vars.MULTISIG_PDA }}
           MULTISIG_VAULT_INDEX: "0"
           PROGRAM_ID: ${{ vars.PROGRAM_ID }}
@@ -39,7 +39,8 @@ jobs:
           KEYPAIR: ${{ secrets.DEPLOYER_KEYPAIR }}
           IDL_BUFFER: ""  # Optional, set if needed
         run: |
+          : "${NETWORK_URL:?Set the mainnet SOLANA_RPC_URL secret}"
           npm install
           npm run build
           npm run dev
-        shell: bash 
+        shell: bash
